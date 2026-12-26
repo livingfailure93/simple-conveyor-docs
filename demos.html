@@ -52,7 +52,7 @@
         <p>Open <span class="k">Assets/SimpleConveyor/Scenes/SimpleConveyorDemo.unity</span> and press Play. The scene
           holds a camera, a sun, and one object called <strong>Simple Conveyor Demo</strong> with the
           <span class="k">ConveyorDemo</span> component and the four level packs assigned. Everything else, from the belts
-          and the puck to the menus, is built in code when the scene starts, so there are no prefabs, models or audio files
+          and the robot to the menus, is built in code when the scene starts, so there are no prefabs, models or audio files
           to look after, and the one texture (the belts' chevrons) is drawn in code too.</p>
         <div class="callout info"><p>The demo reads the mouse, touch and keyboard through the Input System package. If
           nothing happens when you tap or press keys, set <strong>Project Settings &gt; Player &gt; Active Input
@@ -64,7 +64,7 @@
         <p>Add <span class="k">ConveyorDemo</span> to any object in a scene with a camera and press Play. When it starts,
           it builds:</p>
         <ul>
-          <li>a <strong>Board</strong> child with <span class="k">ConveyorBoardView</span>, which draws the board, the puck
+          <li>a <strong>Board</strong> child with <span class="k">ConveyorBoardView</span>, which draws the board, the robot
             and every tile, and <span class="k">ConveyorGame</span>, which plays them;</li>
           <li>the <strong>HUD</strong> (<span class="k">ConveyorHud</span>) and the <strong>hub</strong>
             (<span class="k">ConveyorHub</span>), both in uGUI with Unity's built-in font;</li>
@@ -101,8 +101,8 @@
         <div class="step"><div class="step-number">3</div><div class="step-content">
           <h4>Endless or Level Pack</h4><p><strong>Endless</strong> lets you pick <strong>Belts only</strong> or
           <strong>With ice</strong> and a difficulty from 1 to 5 stars, then makes a new puzzle to that order on a
-          background thread. <strong>Level Pack</strong> shows the mode's levels as numbered buttons: grey still to do, the
-          mode's colour solved, and gold solved on par. <strong>Play</strong> starts the first level you haven't solved.
+          background thread. <strong>Level Pack</strong> shows the mode's levels as numbered buttons: pale still to do, the
+          mode's colour solved, and gold with a star solved on par. <strong>Play</strong> starts the first level you haven't solved.
           The demo remembers your choices for each mode while it runs.</p></div></div>
         <div class="step"><div class="step-number">4</div><div class="step-content">
           <h4>Play</h4><p>A card at the top left shows what to do (take the gems, then reach the goal), how the belts and
@@ -110,7 +110,7 @@
           stand (gems taken, the switched belts as at the start or turned, falls), and a line for messages such as why a
           move was refused. A button bar has Undo, Restart, Hint, Solve and Menu.</p></div></div>
         <div class="step"><div class="step-number">5</div><div class="step-content">
-          <h4>Win</h4><p>A green ring pops on round the puck, the puck hops twice, confetti falls, and after a short pause a
+          <h4>Win</h4><p>A green ring pops on round the robot, the robot hops twice, confetti falls, and after a short pause a
           panel shows your moves, the par and a rating, with <strong>Replay</strong>, <strong>Menu</strong> and
           <strong>Next</strong> (or press Enter). In Endless, Next makes a new puzzle to the same order, and in a pack it
           goes to the next level, then back to the pack after the last one. <strong>Menu</strong> or <strong>Esc</strong>
@@ -167,28 +167,30 @@
         <p>The controls are listed at the bottom of the screen while you play, and in the
           <a href="quick-start.html#play">Quick Start</a>. A few details:</p>
         <ul>
-          <li><strong>Moving:</strong> the arrow keys, WASD and swipes move the puck the way that looks closest on screen,
-            so the controls stay right however the camera is turned. A tap beside the puck moves it toward the tap. A key
-            pressed mid-ride waits for the ride to end. The puck glides at about 0.07 seconds a cell, turning wherever a
+          <li><strong>Moving:</strong> the arrow keys, WASD and swipes move the robot the way that looks closest on screen,
+            so the controls stay right however the camera is turned. A tap beside the robot moves it toward the tap. A key
+            pressed mid-ride waits for the ride to end. The robot glides at about 0.07 seconds a cell, turning wherever a
             belt turns it.</li>
           <li><strong>The board reacts:</strong> the belts run all the time, their chevrons moving the way each belt
-            carries the puck. When the puck comes to rest on a switch, every belt with yellow corners turns round. A gem
-            spins up and away as the puck rides over it, leaving its outline behind.</li>
-          <li><strong>A fall:</strong> a ride that ends in a hole plays out, the puck drops in, and then it goes back to
+            carries the robot. When the robot comes to rest on a switch, every belt with pink corners turns round. A gem
+            spins up and away as the robot rides over it, leaving its outline behind.</li>
+          <li><strong>The robot</strong> faces the way it is going, and turns back to look at the camera a moment after it
+            stops.</li>
+          <li><strong>A fall:</strong> a ride that ends in a hole plays out, the robot drops in, and then it goes back to
             where it was before that move. A fall isn't counted as a move, and the card counts the falls.</li>
-          <li><strong>A refused move</strong> nudges the puck toward that way, and the card says why in plain words:
+          <li><strong>A refused move</strong> nudges the robot toward that way, and the card says why in plain words:
             "That's the edge of the board." or "A wall is in the way." Reaching the goal with gems left says how many are
             left.</li>
           <li><strong>Undo</strong> puts the board back as it was before the last move (a gem back, the switched belts
-            turned back) and moves the puck back the way it came. <strong>Restart</strong> pops the puck back in on its
+            turned back) and moves the robot back the way it came. <strong>Restart</strong> pops the robot back in on its
             start.</li>
-          <li><strong>Hint</strong> floats a purple arrow over the puck the way a best solution moves next.
+          <li><strong>Hint</strong> floats a purple arrow over the robot the way a best solution moves next.
             <strong>Solve</strong> (or F) plays the rest by itself, one best move at a time. The button says Stop
             meanwhile, and F or R stops it.</li>
           <li><strong>The view:</strong> the camera frames the board in the space the HUD leaves free, in landscape or
             portrait, and again whenever the window changes shape. Turn, tilt and zoom it with the keys or the mouse, and
-            when zoomed in it follows the puck.</li>
-          <li><strong>The rating</strong> on the win panel is 3 pips on par, 2 a little over (up to 2 moves, or a quarter
+            when zoomed in it follows the robot.</li>
+          <li><strong>The rating</strong> on the win panel is 3 stars on par, 2 a little over (up to 2 moves, or a quarter
             of the par on longer puzzles) and 1 beyond that.</li>
         </ul>
       </div>
@@ -196,14 +198,14 @@
       <div class="section">
         <h2 id="sound">Sounds and effects</h2>
         <p><span class="k">ConveyorBeeper</span> makes every sound in code when the demo starts: a swish as a move starts
-          and a soft thud as the puck stops (a few versions of each, so a run of moves doesn't sound robotic), a dull bump
-          for a refused move, a soft low clack when a belt turns the puck (belts turn it often, so it stays quiet), a clunk
+          and a soft thud as the robot stops (a few versions of each, so a run of moves doesn't sound robotic), a dull bump
+          for a refused move, a soft low clack when a belt turns the robot (belts turn it often, so it stays quiet), a clunk
           and a rising whirr when a switch turns the belts, a sparkle for a gem, a falling plop for a fall, a ping for a
           hint, a rewind for undo and restart, a win arpeggio and a button blip. <strong>M</strong> mutes it. There is no
           music.</p>
-        <p><span class="k">ConveyorEffects</span> adds small effects made from a pool of tiny cubes: a puff behind the puck
+        <p><span class="k">ConveyorEffects</span> adds small effects made from a pool of tiny cubes: a puff behind the robot
           as it sets off and ahead of it as it stops or bumps, a small puff where a belt turns it, a magenta ring and burst
-          round a switch, an amber and white burst from a gem, a ring round a hole the puck falls into, and confetti over
+          round a switch, a green and white burst from a gem, a ring round a hole the robot falls into, and confetti over
           the whole board for the win. Nothing is created or destroyed while you play, and because the effects use the
           demo's ordinary materials, they look the same in every render pipeline.</p>
       </div>
@@ -242,7 +244,7 @@ game.Slide(Dirs.East);                                 // move from your own cod
             code can move either way, with <code>Slide(dir)</code>, <code>Push(screenDirection)</code> and
             <code>Tap(screenPoint)</code>, and call <code>Undo()</code>, <code>Restart()</code>, <code>ShowHint()</code>
             and <code>StartAutoSolve()</code>. Set <code>PointerBlocked</code> so a press over your own UI doesn't move the
-            puck.</li>
+            robot.</li>
           <li><strong>The camera</strong> is yours unless you turn on <code>CameraControls</code>, which lets the game frame
             the board and gives players the turn, tilt and zoom controls. <code>FrameAreas</code> keeps the board in the
             parts of the screen your UI leaves free.</li>
@@ -258,7 +260,8 @@ game.Slide(Dirs.East);                                 // move from your own cod
             <code>CanUndo</code> into your own UI.</li>
           <li><strong>The look:</strong> the colours, materials and the belt texture are in <span class="k">DemoLook.cs</span>,
             the meshes in <span class="k">ConveyorMeshes.cs</span> and <span class="k">ConveyorBoardView.cs</span>.
-            <code>CellTime</code> sets how long the puck takes to cross a cell (0.07 seconds by default),
+            <code>CellTime</code> sets how long the robot takes to cross a cell (0.07 seconds by default), <code>LookSpeed</code> how fast it turns to face the way it goes,
+            <code>LookBackAfter</code> how long it rests before it looks at the camera again,
             <code>SwitchTurnTime</code> how long switched belts take to turn (0.35), and the board view's
             <code>BeltSpeed</code> and <code>BeltsRun</code> how the belts run.</li>
           <li><strong>Without the 3D view:</strong> keep a <span class="k">ConveyorPlay</span> and use

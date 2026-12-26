@@ -108,15 +108,15 @@ It opens on a welcome screen, then four modes:
 |---|---|
 | **Belts** | Belts and stop tiles: plan the rides that reach the goal. |
 | **Gems** | Ride over every gem to take it, then reach the goal. |
-| **Switches** | Rest on a switch and every belt with yellow corners turns. |
-| **Ice and Holes** | Ice keeps the puck sliding, and a slide can end in a hole. |
+| **Switches** | Rest on a switch and every belt with pink corners turns. |
+| **Ice and Holes** | Ice keeps the robot sliding, and a slide can end in a hole. |
 
 Each mode has **Endless** puzzles made to your choice of belts only or with ice and a difficulty, and a **Level Pack** that
 climbs from 1 star to 5. The demo ships with 42 levels. The belts run all the time, the switched belts turn when a switch
 acts, and play has undo, restart, hints, a solver that can play the rest for you, a camera you can turn, tilt and zoom,
 moves against par, and sounds and effects made in code.
 
-Controls: arrow keys, WASD, a swipe or a tap beside the puck to move. U undo, R restart, H hint, F solve, [ ] turn,
+Controls: arrow keys, WASD, a swipe or a tap beside the robot to move. U undo, R restart, H hint, F solve, [ ] turn,
 Home / End tilt, wheel zoom, V reset the view, M mute, Esc for the menu.
 
 ---
